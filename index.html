@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obsidian MC Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(180deg,#04101f,#071a2f,#000000);
+color:white;
+overflow-x:hidden;
+}
+
+.minecraft{
+font-family:'Press Start 2P',cursive;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 60px;
+background:rgba(0,0,0,0.5);
+border-bottom:2px solid #00bfff;
+position:sticky;
+top:0;
+backdrop-filter:blur(10px);
+}
+
+.logo{
+font-size:32px;
+color:#00cfff;
+}
+
+.ip{
+background:#081829;
+padding:15px 25px;
+border-radius:14px;
+border:1px solid #00bfff;
+text-align:center;
+}
+
+.ip p{
+color:#aaa;
+font-size:12px;
+margin-bottom:6px;
+}
+
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:80px 60px;
+gap:60px;
+flex-wrap:wrap;
+}
+
+.hero-left{
+max-width:650px;
+}
+
+.badge{
+display:inline-block;
+padding:10px 18px;
+background:#00bfff22;
+border:1px solid #00bfff;
+border-radius:50px;
+color:#00cfff;
+margin-bottom:25px;
+}
+
+.hero-left h1{
+font-size:65px;
+line-height:1.3;
+margin-bottom:25px;
+color:white;
+}
+
+.hero-left h1 span{
+color:#00cfff;
+}
+
+.hero-left p{
+font-size:18px;
+line-height:1.8;
+color:#ccc;
+margin-bottom:35px;
+}
+
+.buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:16px 34px;
+border:none;
+border-radius:16px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+font-size:16px;
+}
+
+.primary{
+background:#00cfff;
+color:black;
+}
+
+.secondary{
+background:transparent;
+color:white;
+border:2px solid #00cfff;
+}
+
+.btn:hover{
+transform:translateY(-4px) scale(1.03);
+}
+
+.login-box{
+width:420px;
+background:#081525;
+padding:35px;
+border-radius:24px;
+border:1px solid #00bfff55;
+box-shadow:0 0 30px rgba(0,191,255,0.2);
+}
+
+.login-box h2{
+margin-bottom:10px;
+color:#00cfff;
+}
+
+.login-box p{
+color:#aaa;
+margin-bottom:25px;
+}
+
+input{
+width:100%;
+padding:16px;
+border-radius:14px;
+border:1px solid #00bfff;
+background:#000;
+color:white;
+font-size:16px;
+margin-bottom:25px;
+outline:none;
+}
+
+.preview{
+display:flex;
+align-items:center;
+gap:20px;
+background:#00000066;
+padding:20px;
+border-radius:18px;
+border:1px solid #00bfff55;
+margin-bottom:25px;
+}
+
+.preview img{
+width:90px;
+height:90px;
+image-rendering:pixelated;
+border-radius:12px;
+}
+
+.preview h3{
+margin-bottom:10px;
+}
+
+.store-title{
+text-align:center;
+font-size:48px;
+margin-bottom:20px;
+color:#00cfff;
+}
+
+.store-sub{
+text-align:center;
+color:#aaa;
+margin-bottom:60px;
+}
+
+.ranks{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+padding:0 60px 100px;
+}
+
+.card{
+background:#081525;
+border-radius:24px;
+padding:35px;
+transition:0.3s;
+position:relative;
+overflow:hidden;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 30px rgba(0,191,255,0.2);
+}
+
+.topline{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:8px;
+}
+
+.vipline{background:#00bfff;}
+.lionline{background:yellow;}
+.heroline{background:orange;}
+.masterline{background:red;}
+
+.card h2{
+font-size:34px;
+margin-bottom:10px;
+margin-top:10px;
+}
+
+.price{
+font-size:50px;
+font-weight:bold;
+margin:25px 0;
+color:#00cfff;
+}
+
+.features p{
+margin-bottom:14px;
+color:#ddd;
+}
+
+.buy{
+width:100%;
+padding:16px;
+border:none;
+border-radius:14px;
+margin-top:25px;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.buy:hover{
+transform:scale(1.04);
+}
+
+.vipbtn{background:#00bfff;color:black;}
+.lionbtn{background:yellow;color:black;}
+.herobtn{background:orange;color:black;}
+.masterbtn{background:red;color:white;}
+
+footer{
+text-align:center;
+padding:40px;
+border-top:1px solid #00bfff55;
+background:#00000066;
+color:#888;
+}
+
+@media(max-width:900px){
+header{
+flex-direction:column;
+gap:20px;
+padding:25px;
+}
+
+.hero{
+padding:60px 25px;
+}
+
+.hero-left h1{
+font-size:40px;
+}
+
+.login-box{
+width:100%;
+}
+
+.ranks{
+padding:0 25px 80px;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<h1 class="logo minecraft">OBSIDIAN MC</h1>
+</div>
+
+<div class="ip">
+<p>SERVER IP</p>
+<h3>play.obsidianmc.in</h3>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-left">
+<div class="badge minecraft">BEST SERVER IN INDIA</div>
+
+<h1 class="minecraft">
+LEVEL UP <br>
+<span>YOUR RANK</span>
+</h1>
+
+<p>
+Buy premium Minecraft ranks and unlock powerful perks, commands, cosmetics and exclusive rewards on Obsidian MC.
+</p>
+
+<div class="buttons">
+<button class="btn primary">BUY RANKS</button>
+<button class="btn secondary">JOIN NOW</button>
+</div>
+</div>
+
+<div class="login-box">
+<h2 class="minecraft">PLAYER LOGIN</h2>
+<p>Enter your Minecraft username</p>
+
+<input type="text" id="username" placeholder="Minecraft Username" oninput="updateSkin()">
+
+<div class="preview">
+<img id="skin" src="https://mc-heads.net/avatar/Steve" alt="Skin">
+
+<div>
+<h3 id="playername">Steve</h3>
+<p>Skin Preview</p>
+</div>
+</div>
+
+<button class="btn primary" style="width:100%;">CONTINUE</button>
+</div>
+</section>
+
+<h1 class="store-title minecraft">RANK STORE</h1>
+<p class="store-sub">Choose your power and dominate the server</p>
+
+<section class="ranks">
+
+<div class="card">
+<div class="topline vipline"></div>
+<h2 class="minecraft" style="color:#00bfff;">VIP</h2>
+<p>Blue Rank</p>
+<div class="price">₹200</div>
+
+<div class="features">
+<p>✔ VIP Commands</p>
+<p>✔ Chat Tag</p>
+<p>✔ Cosmetics</p>
+<p>✔ Cool Effects</p>
+</div>
+
+<button class="buy vipbtn">BUY NOW</button>
+</div>
+
+<div class="card">
+<div class="topline lionline"></div>
+<h2 class="minecraft" style="color:yellow;">LION</h2>
+<p>Yellow Rank</p>
+<div class="price">₹359</div>
+
+<div class="features">
+<p>✔ Lion Commands</p>
+<p>✔ Premium Kits</p>
+<p>✔ Better Rewards</p>
+<p>✔ Priority Queue</p>
+</div>
+
+<button class="buy lionbtn">BUY NOW</button>
+</div>
+
+<div class="card">
+<div class="topline heroline"></div>
+<h2 class="minecraft" style="color:orange;">HERO</h2>
+<p>Orange Rank</p>
+<div class="price">₹500</div>
+
+<div class="features">
+<p>✔ Hero Powers</p>
+<p>✔ Extra Homes</p>
+<p>✔ Better Crates</p>
+<p>✔ Premium Perks</p>
+</div>
+
+<button class="buy herobtn">BUY NOW</button>
+</div>
+
+<div class="card">
+<div class="topline masterline"></div>
+<h2 class="minecraft" style="color:red;">MASTER</h2>
+<p>Red Rank</p>
+<div class="price">₹1000</div>
+
+<div class="features">
+<p>✔ Ultimate Perks</p>
+<p>✔ Exclusive Features</p>
+<p>✔ Master Commands</p>
+<p>✔ Best Rewards</p>
+</div>
+
+<button class="buy masterbtn">BUY NOW</button>
+</div>
+
+</section>
+
+<footer>
+© 2026 OBSIDIAN MC • play.obsidianmc.in
+</footer>
+
+<script>
+function updateSkin(){
+let username = document.getElementById('username').value;
+
+if(username.trim() === ''){
+username = 'Steve';
+}
+
+document.getElementById('skin').src = 'https://mc-heads.net/avatar/' + username;
+document.getElementById('playername').innerText = username;
+}
+</script>
+
+</body>
+</html>
